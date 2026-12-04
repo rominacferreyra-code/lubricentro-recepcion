@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <!-- La política de seguridad impide que la página se conecte a cualquier servidor: los datos no salen de la pestaña. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Ficha de recepción y entrega de vehículos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="barra-superior">
+    <div class="contenedor">
+      <h1>Ficha de recepción y entrega de vehículos</h1>
+    </div>
+  </header>
+
+  <div class="aviso-privacidad" role="note">
+    <div class="contenedor">
+      <p class="aviso-principal"><span class="icono-aviso" aria-hidden="true">!</span> <strong>La información no se guarda. Imprimí o descargá el PDF antes de cerrar o recargar esta página.</strong></p>
+      <p class="aviso-detalle">Los datos y las fotos quedan solamente en esta pestaña del navegador y no se envían a ningún servidor. Al cerrar o recargar la página se pierden y no se pueden recuperar.</p>
+    </div>
+  </div>
+
+  <main class="contenedor">
+
+    <div id="resumen-errores" class="resumen-errores" tabindex="-1" hidden></div>
+
+    <form id="ficha" novalidate autocomplete="off">
+
+      <!-- ESTABLECIMIENTO -->
+      <section class="seccion" aria-labelledby="t-est">
+        <h2 id="t-est">Datos del establecimiento</h2>
+        <div class="grilla">
+          <div class="campo">
+            <label for="est_nombre">Nombre comercial <span class="oblig">(obligatorio)</span></label>
+            <input id="est_nombre" name="est_nombre" type="text">
+          </div>
+          <div class="campo">
+            <label for="est_titular">Titular o razón social actual <span class="oblig">(obligatorio)</span></label>
+            <input id="est_titular" name="est_titular" type="text">
+          </div>
+          <div class="campo">
+            <label for="est_cuit">CUIT</label>
+            <input id="est_cuit" name="est_cuit" type="text" inputmode="numeric">
+          </div>
+          <div class="campo">
+            <label for="est_domicilio">Domicilio</label>
+            <input id="est_domicilio" name="est_domicilio" type="text">
+          </div>
+          <div class="campo">
+            <label for="est_telefono">Teléfono</label>
+            <input id="est_telefono" name="est_telefono" type="tel">
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. RECEPCIÓN -->
+      <section class="seccion" aria-labelledby="t-rec">
+        <h2 id="t-rec"><span class="num-seccion">1</span> Recepción</h2>
+
+        <div class="grilla">
+          <div class="campo">
+            <label for="orden">Número de orden <span class="oblig">(obligatorio)</span></label>
+            <input id="orden" name="orden" type="text">
+          </div>
+          <div class="campo">
+            <label for="ingreso_fecha">Fecha y hora de ingreso <span class="oblig">(obligatorio)</span></label>
+            <input id="ingreso_fecha" name="ingreso_fecha" type="datetime-local">
+            <button type="button" class="boton boton-chico" data-ahora="ingreso_fecha">Usar fecha y hora actual</button>
+          </div>
+        </div>
+
+        <h3>Cliente</h3>
+        <div class="grilla">
+          <div class="campo">
+            <label for="cliente_nombre">Nombre y apellido <span class="oblig">(obligatorio)</span></label>
+            <input id="cliente_nombre" name="cliente_nombre" type="text">
+          </div>
+          <div class="campo">
+            <label for="cliente_dni">DNI</label>
+            <input id="cliente_dni" name="cliente_dni" type="text" inputmode="numeric">
+          </div>
+          <div class="campo">
+            <label for="cliente_telefono">Teléfono</label>
+            <input id="cliente_telefono" name="cliente_telefono" type="tel">
+          </div>
+          <div class="campo">
+            <label for="cliente_email">Correo electrónico (opcional)</label>
+            <input id="cliente_email" name="cliente_email" type="email">
+          </div>
+        </div>
+        <fieldset class="grupo-opciones">
+          <legend>Carácter de quien entrega el vehículo</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="caracter" value="Titular del vehículo"> Titular del vehículo</label>
+            <label class="opcion"><input type="radio" name="caracter" value="Persona autorizada"> Persona autorizada</label>
+          </div>
+        </fieldset>
+
+        <h3>Vehículo</h3>
+        <div class="grilla">
+          <div class="campo">
+            <label for="patente">Patente <span class="oblig">(obligatorio)</span></label>
+            <input id="patente" name="patente" type="text" class="mayusculas" autocapitalize="characters">
+          </div>
+          <div class="campo">
+            <label for="marca">Marca</label>
+            <input id="marca" name="marca" type="text">
+          </div>
+          <div class="campo">
+            <label for="modelo">Modelo</label>
+            <input id="modelo" name="modelo" type="text">
+          </div>
+          <div class="campo">
+            <label for="anio">Año (opcional)</label>
+            <input id="anio" name="anio" type="text" inputmode="numeric" maxlength="4">
+          </div>
+          <div class="campo">
+            <label for="color">Color</label>
+            <input id="color" name="color" type="text">
+          </div>
+          <div class="campo">
+            <label for="km_ingreso">Kilometraje de ingreso</label>
+            <input id="km_ingreso" name="km_ingreso" type="text" inputmode="numeric">
+          </div>
+          <div class="campo">
+            <label for="llaves">Cantidad de llaves entregadas</label>
+            <input id="llaves" name="llaves" type="text" inputmode="numeric">
+          </div>
+          <div class="campo">
+            <label for="responsable_recepcion">Responsable de recepción <span class="oblig">(obligatorio)</span></label>
+            <input id="responsable_recepcion" name="responsable_recepcion" type="text">
+          </div>
+        </div>
+        <fieldset class="grupo-opciones">
+          <legend>Nivel de combustible</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="combustible" value="Reserva"> Reserva</label>
+            <label class="opcion"><input type="radio" name="combustible" value="1/4"> ¼</label>
+            <label class="opcion"><input type="radio" name="combustible" value="1/2"> ½</label>
+            <label class="opcion"><input type="radio" name="combustible" value="3/4"> ¾</label>
+            <label class="opcion"><input type="radio" name="combustible" value="Lleno"> Lleno</label>
+            <label class="opcion"><input type="radio" name="combustible" value="No verificable"> No verificable</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- 2. TRABAJO SOLICITADO -->
+      <section class="seccion" aria-labelledby="t-trab">
+        <h2 id="t-trab"><span class="num-seccion">2</span> Trabajo solicitado</h2>
+        <div class="campo">
+          <label for="motivo">Motivo de ingreso y falla informada por el cliente</label>
+          <textarea id="motivo" name="motivo" rows="3"></textarea>
+        </div>
+        <div class="campo">
+          <label for="tareas_autorizadas">Tareas inicialmente autorizadas</label>
+          <textarea id="tareas_autorizadas" name="tareas_autorizadas" rows="3"></textarea>
+        </div>
+        <div class="campo">
+          <label for="observaciones_trabajo">Observaciones</label>
+          <textarea id="observaciones_trabajo" name="observaciones_trabajo" rows="2"></textarea>
+        </div>
+        <p class="texto-legal">Los trabajos y costos adicionales no comprendidos en la autorización inicial deberán ser informados al cliente y contar con su aprobación antes de realizarse.</p>
+      </section>
+
+      <!-- 3. ESTADO DE INGRESO -->
+      <section class="seccion" aria-labelledby="t-estado">
+        <h2 id="t-estado"><span class="num-seccion">3</span> Estado de ingreso</h2>
+
+        <h3>Esquema de daños</h3>
+        <p class="ayuda">Tocá o hacé clic sobre el dibujo, en el lugar del daño. Se agrega una marca numerada; después elegí el tipo y escribí la observación en la lista de abajo. Para editar una marca, tocala.</p>
+        <div id="esquemas" class="esquemas"></div>
+        <p id="estado-marcas" class="estado-marcas" role="status" aria-live="polite"></p>
+
+        <h3>Daños registrados</h3>
+        <div id="lista-danios" class="lista-danios"></div>
+        <button type="button" id="agregar-danio-texto" class="boton boton-secundario">Agregar daño por texto (sin marcar en el dibujo)</button>
+
+        <h3>Revisión visual</h3>
+        <p class="ayuda">Ninguna opción viene marcada. Elegí la que corresponda en cada punto.</p>
+        <div id="checklist" class="checklist"></div>
+
+        <p class="texto-legal">El relevamiento describe el estado visible al momento de la recepción y no constituye una revisión técnica integral.</p>
+
+        <h3>Fotografías (opcional, hasta 6)</h3>
+        <p class="ayuda">Las fotos se procesan en este dispositivo y no se suben a ningún lugar. Solo se imprimen si marcás la opción del anexo fotográfico al imprimir.</p>
+        <div class="carga-fotos">
+          <label class="boton boton-secundario" for="input-fotos">Agregar fotos</label>
+          <input id="input-fotos" type="file" accept="image/*" multiple class="oculto-visual">
+          <span id="contador-fotos" class="contador-fotos">0 de 6 fotos</span>
+        </div>
+        <p id="estado-fotos" class="estado-marcas" role="status" aria-live="polite"></p>
+        <div id="fotos" class="fotos"></div>
+      </section>
+
+      <!-- 4. AUTORIZACIÓN DE PRUEBAS -->
+      <section class="seccion" aria-labelledby="t-pruebas">
+        <h2 id="t-pruebas"><span class="num-seccion">4</span> Autorización de pruebas de circulación</h2>
+        <fieldset class="grupo-opciones" id="grupo-pruebas">
+          <legend>Decisión del cliente <span class="oblig">(obligatorio)</span></legend>
+          <div class="opciones opciones-columna">
+            <label class="opcion"><input type="radio" name="pruebas" value="si"> Autorizo pruebas de circulación</label>
+            <label class="opcion"><input type="radio" name="pruebas" value="no"> No autorizo pruebas de circulación</label>
+          </div>
+        </fieldset>
+        <p class="texto-legal" id="texto-autorizacion">Autorizo al establecimiento a realizar con el vehículo identificado las pruebas de circulación que resulten necesarias para diagnosticar la falla informada y verificar el resultado de los trabajos autorizados. Las pruebas deberán ser realizadas por personal con licencia de conducir vigente y habilitante para el vehículo, durante el tiempo y recorrido razonablemente necesarios y con cumplimiento de las normas de tránsito. Esta autorización no comprende usos particulares ni ajenos al servicio solicitado, ni implica una renuncia a derechos o una exención de responsabilidad del establecimiento.</p>
+        <p class="aviso-no-autoriza" id="aviso-no-autoriza" hidden>PRUEBAS DE CIRCULACIÓN NO AUTORIZADAS</p>
+        <div class="campo">
+          <label for="pruebas_limites">Límites u observaciones del cliente</label>
+          <textarea id="pruebas_limites" name="pruebas_limites" rows="2"></textarea>
+        </div>
+        <p class="texto-legal">Declaro ser titular del vehículo o contar con autorización suficiente para entregarlo y solicitar los trabajos y pruebas expresamente indicados en esta ficha.</p>
+        <p class="ayuda">Los espacios para firma y aclaración del cliente y del responsable de recepción aparecen en la versión impresa.</p>
+      </section>
+
+      <!-- 5. CONSTANCIA DE ENTREGA -->
+      <section class="seccion" aria-labelledby="t-entrega">
+        <h2 id="t-entrega"><span class="num-seccion">5</span> Constancia de entrega</h2>
+        <p class="ayuda">Esta sección no es obligatoria. Podés dejarla vacía e imprimirla en blanco para completarla a mano cuando se retire el vehículo.</p>
+        <div class="grilla">
+          <div class="campo">
+            <label for="retiro_fecha">Fecha y hora de retiro</label>
+            <input id="retiro_fecha" name="retiro_fecha" type="datetime-local">
+            <button type="button" class="boton boton-chico" data-ahora="retiro_fecha">Usar fecha y hora actual</button>
+          </div>
+          <div class="campo">
+            <label for="km_salida">Kilometraje de salida</label>
+            <input id="km_salida" name="km_salida" type="text" inputmode="numeric">
+          </div>
+          <div class="campo">
+            <label for="retira_nombre">Nombre y apellido de quien retira</label>
+            <input id="retira_nombre" name="retira_nombre" type="text">
+          </div>
+          <div class="campo">
+            <label for="retira_dni">DNI de quien retira</label>
+            <input id="retira_dni" name="retira_dni" type="text" inputmode="numeric">
+          </div>
+        </div>
+        <fieldset class="grupo-opciones">
+          <legend>Carácter en que retira</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="retira_caracter" value="Titular del vehículo"> Titular del vehículo</label>
+            <label class="opcion"><input type="radio" name="retira_caracter" value="Persona autorizada"> Persona autorizada</label>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label for="trabajos_realizados">Trabajos realizados o referencia a la documentación correspondiente</label>
+          <textarea id="trabajos_realizados" name="trabajos_realizados" rows="3"></textarea>
+        </div>
+        <div class="campo">
+          <label for="restituidos">Llaves y accesorios restituidos</label>
+          <textarea id="restituidos" name="restituidos" rows="2"></textarea>
+        </div>
+        <div class="campo">
+          <label for="obs_cliente">Observaciones del cliente</label>
+          <textarea id="obs_cliente" name="obs_cliente" rows="2"></textarea>
+        </div>
+        <div class="campo">
+          <label for="obs_establecimiento">Observaciones del establecimiento</label>
+          <textarea id="obs_establecimiento" name="obs_establecimiento" rows="2"></textarea>
+        </div>
+        <p class="texto-legal">Se deja constancia de la entrega y recepción del vehículo, las llaves y los accesorios detallados, con las observaciones consignadas. La firma acredita la recepción y no implica renuncia a los derechos que pudieran corresponder.</p>
+      </section>
+
+      <!-- IMPRESIÓN -->
+      <section class="seccion seccion-impresion" aria-labelledby="t-imp">
+        <h2 id="t-imp">Impresión</h2>
+        <fieldset class="grupo-opciones">
+          <legend>Constancia de entrega en la impresión</legend>
+          <div class="opciones opciones-columna">
+            <label class="opcion"><input type="radio" name="entrega_modo" value="blanco" checked> En blanco, para completar a mano al retirar el vehículo</label>
+            <label class="opcion"><input type="radio" name="entrega_modo" value="datos"> Con los datos cargados en la sección 5</label>
+          </div>
+          <p id="aviso-entrega" class="ayuda ayuda-destacada" hidden>Cargaste datos en la sección 5. Con la opción «En blanco» esos datos no se imprimen.</p>
+        </fieldset>
+        <div class="opciones">
+          <label class="opcion" id="opcion-fotos"><input type="checkbox" id="incluir_fotos" name="incluir_fotos"> Incluir anexo fotográfico</label>
+        </div>
+        <p class="ayuda">Se imprimen dos juegos idénticos: «Ejemplar para el cliente» y «Ejemplar para el establecimiento».</p>
+        <p class="ayuda"><strong>Para guardar un PDF:</strong> en el diálogo de impresión, en «Destino» o «Impresora», elegí «Guardar como PDF». Usá papel A4. Revisá la vista previa antes de confirmar.</p>
+      </section>
+
+    </form>
+
+    <p id="estado-impresion" class="estado-impresion" role="status" aria-live="polite"></p>
+  </main>
+
+  <div class="barra-acciones">
+    <div class="contenedor barra-acciones-interior">
+      <button type="button" id="boton-limpiar" class="boton boton-peligro">Limpiar ficha</button>
+      <button type="button" id="boton-imprimir" class="boton boton-primario">Imprimir por duplicado</button>
+    </div>
+  </div>
+</div>
+
+<div id="area-impresion"></div>
+<div id="medidor" aria-hidden="true"></div>
+
+<script src="js/establecimiento.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
